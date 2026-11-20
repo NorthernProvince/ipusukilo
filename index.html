@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official website of Ipusukilo Secondary School. Discover our school, learning programmes, announcements and contact information.">
+  <title>Ipusukilo Secondary School | Learning for a Brighter Future</title>
+  <style>
+    :root {
+      --navy: #10264f;
+      --blue: #155eef;
+      --blue-dark: #1047b8;
+      --gold: #f6b928;
+      --orange: #f07832;
+      --teal: #0d9488;
+      --ink: #18243a;
+      --muted: #64748b;
+      --paper: #f5f8ff;
+      --white: #ffffff;
+      --shadow: 0 18px 45px rgba(16, 38, 79, .12);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      background: var(--navy); color: #eaf1ff; padding: 8px 5%;
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: .88rem;
+    }
+    .topbar span { opacity: .95; }
+    header {
+      background: rgba(255,255,255,.97); position: sticky; top: 0; z-index: 20;
+      box-shadow: 0 5px 22px rgba(16,38,79,.08); backdrop-filter: blur(12px);
+    }
+    .nav-wrap {
+      max-width: 1200px; margin: auto; padding: 13px 5%;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 230px; }
+    .crest {
+      width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+      color: var(--navy); font-weight: 900; font-size: 1.08rem;
+      background: linear-gradient(135deg, var(--gold), #ffe7a1);
+      border: 3px solid #fff; box-shadow: 0 4px 14px rgba(246,185,40,.3);
+    }
+    .brand strong { display: block; color: var(--navy); font-size: 1.02rem; line-height: 1.2; }
+    .brand small { color: var(--muted); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+    nav { display: flex; align-items: center; gap: 5px; }
+    nav button {
+      border: 0; background: transparent; color: #334155; cursor: pointer;
+      padding: 10px 13px; border-radius: 12px; font: inherit; font-weight: 700;
+      transition: .2s ease;
+    }
+    nav button:hover, nav button.active { background: #eaf1ff; color: var(--blue); }
+    nav button.contact-link { background: var(--blue); color: white; padding-inline: 17px; }
+    nav button.contact-link:hover { background: var(--blue-dark); }
+    .menu-toggle { display: none; border: 0; background: var(--navy); color: white; border-radius: 10px; padding: 9px 12px; font-size: 1.1rem; }
+    main { min-height: 70vh; }
+    .page { display: none; animation: fade .35s ease; }
+    .page.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+    .hero {
+      position: relative; overflow: hidden; color: white;
+      background: linear-gradient(115deg, rgba(10,31,72,.96), rgba(21,94,239,.86)),
+        radial-gradient(circle at 85% 20%, #f6b928 0, transparent 32%);
+      padding: 86px 5% 82px;
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+      border: 1px solid rgba(255,255,255,.16);
+    }
+    .hero::before { width: 430px; height: 430px; right: -110px; top: -170px; }
+    .hero::after { width: 290px; height: 290px; right: -40px; top: -100px; }
+    .hero-inner { max-width: 1200px; margin: auto; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px;
+      border-radius: 99px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.25);
+      font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.06; max-width: 780px; margin: 22px 0 18px; letter-spacing: -.04em; }
+    .hero p { max-width: 650px; color: #e5edff; font-size: 1.12rem; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 12px; padding: 13px 19px; font-weight: 800; font-size: .95rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.16); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.65); color: white; background: rgba(255,255,255,.08); }
+    .section { max-width: 1200px; margin: auto; padding: 66px 5%; }
+    .section-heading { text-align: center; margin: 0 auto 35px; max-width: 700px; }
+    .kicker { color: var(--blue); text-transform: uppercase; letter-spacing: .13em; font-size: .76rem; font-weight: 900; }
+    h2 { color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; margin: 9px 0 12px; }
+    .section-heading p, .muted { color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: -32px; position: relative; z-index: 2; }
+    .stat {
+      background: white; border-radius: 18px; padding: 22px; box-shadow: var(--shadow);
+      border-bottom: 4px solid var(--gold);
+    }
+    .stat strong { display: block; color: var(--blue); font-size: 1.35rem; }
+    .stat span { color: var(--muted); font-size: .9rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: white; border-radius: var(--radius); padding: 25px; box-shadow: 0 10px 30px rgba(16,38,79,.07);
+      border: 1px solid #e8eefb;
+    }
+    .icon {
+      width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px;
+      font-size: 1.35rem; margin-bottom: 16px; background: #eaf1ff;
+    }
+    .card:nth-child(2) .icon { background: #fff4d9; }
+    .card:nth-child(3) .icon { background: #dff7f2; }
+    .card h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.16rem; }
+    .card p { color: var(--muted); margin: 0; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .feature-panel {
+      min-height: 310px; border-radius: 28px; padding: 35px; color: white;
+      background: linear-gradient(145deg, #155eef, #0d9488); display: flex; flex-direction: column; justify-content: end;
+      box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .feature-panel::before { content: "✦"; position: absolute; right: 28px; top: 5px; font-size: 9rem; color: rgba(255,255,255,.13); }
+    .feature-panel h3 { font-size: 1.8rem; margin: 0 0 8px; max-width: 360px; }
+    .feature-panel p { margin: 0; color: #e5fffb; max-width: 420px; }
+    .check-list { list-style: none; padding: 0; margin: 20px 0 0; }
+    .check-list li { padding: 8px 0 8px 30px; position: relative; color: #475569; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 900; }
+    .page-banner {
+      padding: 58px 5%; color: white; text-align: center;
+      background: linear-gradient(110deg, var(--navy), var(--blue));
+    }
+    .page-banner h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 8px; max-width: none; }
+    .page-banner p { margin: 0; color: #dbeafe; }
+    .content-width { max-width: 1050px; margin: auto; padding: 55px 5% 75px; }
+    .notice {
+      border-left: 5px solid var(--gold); background: #fff8e7; padding: 18px 20px;
+      border-radius: 0 14px 14px 0; color: #72500b; margin: 22px 0;
+    }
+    .programme { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .tag { display: inline-block; background: #eaf1ff; color: var(--blue); border-radius: 99px; padding: 5px 10px; font-size: .75rem; font-weight: 800; }
+    .announcement { border: 1px solid #e5ebf6; background: white; padding: 22px; border-radius: 17px; margin-bottom: 15px; box-shadow: 0 7px 20px rgba(16,38,79,.04); }
+    .announcement h3 { margin: 8px 0 5px; color: var(--navy); }
+    .announcement p { margin: 0; color: var(--muted); }
+    .date-label { color: var(--orange); font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: .07em; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 25px; }
+    .contact-info { background: var(--navy); color: white; border-radius: 22px; padding: 28px; }
+    .contact-info h3 { margin-top: 0; font-size: 1.4rem; }
+    .contact-info p { color: #dbeafe; }
+    .contact-item { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.16); }
+    form { background: white; border: 1px solid #e5ebf6; padding: 28px; border-radius: 22px; box-shadow: 0 10px 30px rgba(16,38,79,.06); }
+    label { display: block; font-weight: 700; color: var(--navy); margin: 12px 0 6px; }
+    input, textarea {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 13px;
+      font: inherit; color: var(--ink); background: #fbfdff;
+    }
+    input:focus, textarea:focus { outline: 3px solid #dbeafe; border-color: var(--blue); }
+    textarea { min-height: 125px; resize: vertical; }
+    .form-note { font-size: .82rem; color: var(--muted); margin-top: 10px; }
+    footer { background: #0b1b39; color: #dbeafe; padding: 32px 5%; }
+    .footer-inner { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    footer strong { color: white; }
+    footer small { color: #a9bbd9; }
+    .back-top { color: var(--gold); font-weight: 800; }
+    @media (max-width: 850px) {
+      .menu-toggle { display: block; }
+      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; padding: 12px 5% 18px; box-shadow: 0 12px 18px rgba(16,38,79,.1); flex-direction: column; align-items: stretch; }
+      nav.open { display: flex; }
+      nav button { text-align: left; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .split, .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .topbar { justify-content: center; text-align: center; }
+      .brand { min-width: 0; }
+      .brand strong { font-size: .9rem; }
+      .brand small { font-size: .65rem; }
+      .crest { width: 45px; height: 45px; }
+      .hero { padding: 65px 6% 72px; }
+      .section { padding: 52px 6%; }
+      .stats, .cards { grid-template-columns: 1fr; }
+      .stats { margin-top: -20px; }
+      .content-width { padding-inline: 6%; }
+      .programme { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>📍 Ipusukilo Secondary School</span>
+    <span>Knowledge • Discipline • Excellence</span>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#" aria-label="Ipusukilo Secondary School home" onclick="showPage('home'); return false;">
+        <div class="crest">ISS</div>
+        <div><strong>Ipusukilo Secondary School</strong><small>Learning for a brighter future</small></div>
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" onclick="toggleMenu()">☰</button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <button class="active" data-page="home" onclick="showPage('home')">Home</button>
+        <button data-page="about" onclick="showPage('about')">About Us</button>
+        <button data-page="education" onclick="showPage('education')">Education</button>
+        <button data-page="announcements" onclick="showPage('announcements')">Announcements</button>
+        <button class="contact-link" data-page="contact" onclick="showPage('contact')">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-inner">
+          <span class="eyebrow">✦ Welcome to our school community</span>
+          <h1>Inspiring learners.<br>Building tomorrow.</h1>
+          <p>Welcome to Ipusukilo Secondary School, where learners are encouraged to discover their potential, develop strong values and prepare for a world of opportunity.</p>
+          <div class="actions">
+            <button class="btn btn-gold" onclick="showPage('about')">Discover Our School →</button>
+            <button class="btn btn-outline" onclick="showPage('education')">Explore Education</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top:0">
+        <div class="stats">
+          <div class="stat"><strong>Quality Learning</strong><span>Supporting every learner to achieve their best.</span></div>
+          <div class="stat"><strong>Strong Values</strong><span>Promoting respect, responsibility and discipline.</span></div>
+          <div class="stat"><strong>Bright Futures</strong><span>Preparing learners for life beyond the classroom.</span></div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-heading">
+          <span class="kicker">Our commitment</span>
+          <h2>A place to learn, grow and succeed</h2>
+          <p>We aim to create a supportive school environment where every learner can build knowledge, confidence and good character.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon">📘</div><h3>Academic Excellence</h3><p>We value effective teaching, active learning and steady progress in every subject.</p></article>
+          <article class="card"><div class="icon">🌱</div><h3>Personal Development</h3><p>We encourage leadership, creativity, teamwork and positive choices.</p></article>
+          <article class="card"><div class="icon">🤝</div><h3>School Community</h3><p>We believe that learners, parents, teachers and the community achieve more together.</p></article>
+        </div>
+      </section>
+      <section class="section" style="padding-top:0">
+        <div class="split">
+          <div>
+            <span class="kicker">Learning with purpose</span>
+            <h2>Every learner has the potential to shine.</h2>
+            <p class="muted">At Ipusukilo Secondary School, education is more than classroom lessons. It is about developing the knowledge, skills and values that help young people contribute meaningfully to society.</p>
+            <ul class="check-list">
+              <li>A welcoming and respectful learning environment</li>
+              <li>Commitment to learner participation and achievement</li>
+              <li>Partnership between school and home</li>
+            </ul>
+            <br><button class="btn btn-gold" onclick="showPage('contact')">Get in Touch</button>
+          </div>
+          <div class="feature-panel"><h3>Knowledge opens doors.</h3><p>Let us work together to make every school day a step towards a better future.</p></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="about">
+      <div class="page-banner"><h1>About Our School</h1><p>Our identity, values and commitment to education</p></div>
+      <div class="content-width">
+        <div class="split">
+          <div>
+            <span class="kicker">Who we are</span>
+            <h2>Growing minds and shaping futures</h2>
+            <p class="muted">Ipusukilo Secondary School is dedicated to providing a learning environment in which learners are supported to develop academically, socially and personally. We recognise the importance of education in empowering individuals and strengthening communities.</p>
+            <p class="muted">Our school community works towards high standards of learning, good conduct, mutual respect and responsibility.</p>
+          </div>
+          <div class="feature-panel"><h3>Our vision</h3><p>To nurture knowledgeable, responsible and confident learners who are prepared to contribute positively to society.</p></div>
+        </div>
+        <div class="cards" style="margin-top:30px">
+          <article class="card"><div class="icon">🎯</div><h3>Our Mission</h3><p>To provide quality education and guidance that develop learners' abilities, character and sense of responsibility.</p></article>
+          <article class="card"><div class="icon">⭐</div><h3>Our Values</h3><p>Integrity, respect, hard work, discipline, teamwork, fairness and excellence.</p></article>
+          <article class="card"><div class="icon">🏫</div><h3>Our Community</h3><p>We value the contribution of learners, staff, parents, guardians and the wider community.</p></article>
+        </div>
+        <div class="notice"><strong>School profile:</strong> Add the school's official history, establishment year, location, headteacher's message and motto here before publishing.</div>
+      </div>
+    </section>
+
+    <section class="page" id="education">
+      <div class="page-banner"><h1>Education</h1><p>Learning programmes and opportunities for our learners</p></div>
+      <div class="content-width">
+        <div class="section-heading">
+          <span class="kicker">Teaching and learning</span>
+          <h2>Preparing learners for a changing world</h2>
+          <p>Our educational approach supports academic understanding, practical skills and responsible citizenship.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon">🧮</div><h3>Core Learning Areas</h3><p>Strong foundations in languages, mathematics, sciences, social sciences and other curriculum learning areas.</p></article>
+          <article class="card"><div class="icon">💻</div><h3>Digital Skills</h3><p>Developing responsible use of technology, digital confidence and essential ICT skills.</p></article>
+          <article class="card"><div class="icon">🎨</div><h3>Creative Learning</h3><p>Encouraging learners to explore ideas, express themselves and solve problems creatively.</p></article>
+          <article class="card"><div class="icon">⚽</div><h3>Sports and Activities</h3><p>Promoting fitness, teamwork, leadership and positive participation beyond the classroom.</p></article>
+          <article class="card"><div class="icon">📚</div><h3>Study and Reading</h3><p>Building independent study habits, reading culture and a lifelong love of learning.</p></article>
+          <article class="card"><div class="icon">🌍</div><h3>Life Skills</h3><p>Supporting communication, decision-making, citizenship and preparation for future pathways.</p></article>
+        </div>
+        <div class="notice">Please update this section with the school's confirmed grade levels, subject list, clubs, examination information and academic calendar.</div>
+      </div>
+    </section>
+
+    <section class="page" id="announcements">
+      <div class="page-banner"><h1>Announcements</h1><p>School notices, important dates and community updates</p></div>
+      <div class="content-width">
+        <div class="notice"><strong>Website notice:</strong> This is a starter announcements page. Replace the sample notices below with approved and current school information.</div>
+        <article class="announcement">
+          <span class="date-label">School notice • Update this date</span>
+          <h3>Welcome to Ipusukilo Secondary School's Website</h3>
+          <p>We welcome learners, parents, guardians, staff and members of the community to our school website. Visit this page for official school updates and important information.</p>
+        </article>
+        <article class="announcement">
+          <span class="date-label">Academic information</span>
+          <h3>Learning and learner progress</h3>
+          <p>Parents and guardians are encouraged to maintain communication with the school and support learners in their studies and school activities.</p>
+        </article>
+        <article class="announcement">
+          <span class="date-label">Community update</span>
+          <h3>Keeping our school community informed</h3>
+          <p>Important dates, meeting notices, examination updates and other approved announcements will be published here.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="contact">
+      <div class="page-banner"><h1>Contact Us</h1><p>We welcome enquiries from parents, guardians and the community</p></div>
+      <div class="content-width">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>Get in touch</h3>
+            <p>For school enquiries, please contact the administration using the official details below.</p>
+            <div class="contact-item">📍 <strong>School address</strong><br><span>Ipusukilo Secondary School, Zambia</span></div>
+            <div class="contact-item">☎️ <strong>Telephone</strong><br><span>Add official school phone number</span></div>
+            <div class="contact-item">✉️ <strong>Email</strong><br><span>Add official school email address</span></div>
+            <div class="contact-item">🕘 <strong>Office hours</strong><br><span>Add the school's official office hours</span></div>
+          </div>
+          <form onsubmit="sendMessage(event)">
+            <h3 style="color:var(--navy);margin-top:0">Send an enquiry</h3>
+            <label for="name">Your name</label><input id="name" name="name" required placeholder="Enter your name">
+            <label for="email">Email address</label><input id="email" name="email" type="email" required placeholder="you@example.com">
+            <label for="subject">Subject</label><input id="subject" name="subject" required placeholder="What is your enquiry about?">
+            <label for="message">Message</label><textarea id="message" name="message" required placeholder="Write your message here..."></textarea>
+            <button class="btn btn-gold" type="submit" style="margin-top:16px">Prepare Message</button>
+            <p class="form-note" id="formNote">This demo form opens your email application only after you add the school's official email address in the website code.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>Ipusukilo Secondary School</strong><br><small>Learning for a brighter future.</small></div>
+      <div><small>© <span id="year"></span> Ipusukilo Secondary School. All rights reserved.</small><br><a class="back-top" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const pageNames = ['home', 'about', 'contact', 'education', 'announcements'];
+
+    function showPage(page) {
+      if (!pageNames.includes(page)) page = 'home';
+      document.querySelectorAll('.page').forEach(section => section.classList.toggle('active', section.id === page));
+      document.querySelectorAll('nav button[data-page]').forEach(button => {
+        button.classList.toggle('active', button.dataset.page === page);
+      });
+      document.getElementById('mainNav').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMenu() {
+      document.getElementById('mainNav').classList.toggle('open');
+    }
+
+    function sendMessage(event) {
+      event.preventDefault();
+      // Replace this with the school's official email address before publishing.
+      const schoolEmail = 'REPLACE-WITH-SCHOOL-EMAIL@example.com';
+      if (schoolEmail.includes('REPLACE-WITH')) {
+        document.getElementById('formNote').textContent =
+          'The form is ready. Website administrator: add the official school email address in the sendMessage() function to enable email enquiries.';
+        return;
+      }
+      const data = new FormData(event.target);
+      const subject = encodeURIComponent(data.get('subject'));
+      const body = encodeURIComponent(
+        'Name: ' + data.get('name') + '\nEmail: ' + data.get('email') +
+        '\n\n' + data.get('message')
+      );
+      window.location.href = `mailto:${schoolEmail}?subject=${subject}&body=${body}`;
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
